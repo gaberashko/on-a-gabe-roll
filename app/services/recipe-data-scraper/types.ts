@@ -19,7 +19,7 @@ export interface JsonLdRecipe {
     totalTime?: string; // ISO 8601 duration format (PT17H25M)
     recipeYield?: string | string[];
     recipeIngredient?: string[];
-    recipeInstructions?: string | JsonLdHowToStep[] | string[];
+    recipeInstructions?: string | (JsonLdHowToStep | JsonLdHowToSection | string)[];
     recipeCategory?: string | string[];
     recipeCuisine?: string | string[];
     keywords?: string | string[];
@@ -41,6 +41,12 @@ export interface JsonLdImageObject {
 export interface JsonLdHowToStep {
     "@type": "HowToStep";
     text: string;
+}
+
+export interface JsonLdHowToSection {
+    "@type": "HowToSection";
+    name?: string;
+    itemListElement: (JsonLdHowToStep | string)[];
 }
 
 export interface JsonLdPerson {

@@ -16,6 +16,7 @@ export default async (url: string, options: ScrapingOptions = {}): Promise<any> 
     let chtml;
 
     try {
+        console.log("user agent site");
         // load html from scraped url with site-specific User-Agent handling
         const requestConfig: any = { url };
         const hostname = new URL(url).hostname;
@@ -70,6 +71,7 @@ export default async (url: string, options: ScrapingOptions = {}): Promise<any> 
         // attempt to find JsonLd data, return recipe or log and continue
         const jsonLdScraper = new JsonLdScraper(chtml);
         const recipe = jsonLdScraper.getRecipe();
+        console.log("jsonLD recipe:", recipe);
 
         if (printToConsole) {
             jsonLdScraper.print();

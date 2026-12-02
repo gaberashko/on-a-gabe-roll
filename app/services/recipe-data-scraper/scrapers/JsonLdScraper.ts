@@ -34,7 +34,7 @@ class JsonLdScraper extends Scraper implements IJsonLdScraper {
             try {
                 // Access the text content of the script tag directly
                 const scriptContent = this.chtml(element).text().trim();
-                // console.log("script content:", scriptContent);
+                console.log("script content:", scriptContent);
                 if (!scriptContent) return;
 
                 const parsedContent = JSON.parse(scriptContent);
