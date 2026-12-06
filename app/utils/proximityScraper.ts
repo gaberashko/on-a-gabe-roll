@@ -1,5 +1,5 @@
 import * as cheerio from "cheerio";
-import { toAlphaString } from "./Parsers/StringParser";
+import { sanitizeWord } from "./Parsers/StringParser";
 import { parseIngredient } from "./Parsers/IngredientsParser";
 import type { SectionalIngredients, SectionalInstructions } from "./types";
 
@@ -57,7 +57,7 @@ function buildCachedDomList($: cheerio.CheerioAPI): FlattenedDOMNode[] {
             return;
         }
 
-        const alphaOnlyText = toAlphaString(rawText);
+        const alphaOnlyText = sanitizeWord(rawText);
         if (alphaOnlyText) {
             cachedNodes.push({
                 alphaOnlyText,
@@ -76,7 +76,7 @@ function findHeaderWithCursor(
     cachedNodes: FlattenedDOMNode[],
     cursorState: { nextIndex: number },
 ): string {
-    const targetAlpha = toAlphaString(jsonText);
+    const targetAlpha = sanitizeWord(jsonText);
     if (!targetAlpha) return DEFAULT_HEADER;
 
     let bestMatchIndex = -1;

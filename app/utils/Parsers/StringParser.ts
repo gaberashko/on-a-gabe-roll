@@ -1,7 +1,7 @@
 import { MEASUREMENT_UNITS } from "../Measurement";
 
 /**
- * Filters out auxiliary punctuation in argument and returns the sanitized string.
+ * Filters out all non-alpha characters (including spaces) in a string. Allows for matching of "0.5 cup of milk" and "1/2 cup of milk"
  *
  * @param token - The string to be sanitized
  * @returns The sanitized string token
@@ -9,18 +9,8 @@ import { MEASUREMENT_UNITS } from "../Measurement";
 export function sanitizeWord(token: string): string {
     return token
         .toLowerCase()
-        .replace(/[.,()]g/, "")
+        .replace(/[\p{P}\p{S}]/gu, "")
         .trim();
-}
-
-/**
- * Filters out all non-alpha characters (including spaces) in a string. Allows for matching of "0.5 cup of milk" and "1/2 cup of milk"
- *
- * @param str - The string argument to be alpha-normalized
- * @returns The alpha-normalized string
- */
-export function toAlphaString(str: string): string {
-    return str.toLowerCase().replace(/[^a-z]/g, "");
 }
 
 /**

@@ -1,4 +1,5 @@
 import Big from "big.js";
+import { sanitizeWord } from "./Parsers/StringParser";
 
 export const BASE_UNITS = { VOLUME: "ml", WEIGHT: "g", QUANTITY: "pcs" } as const;
 
@@ -128,16 +129,17 @@ export class Measurement {
  * @param str - Text containing potential reference to unit of measurement
  * @returns Associated measurement unit if identifiable. Otherwise, returns null.
  */
-export function getUnitData(str: string): MeasurementUnitData | undefined {
+export function getUnitData(str: string): MeasurementUnitData | null {
+    const token = sanitizeWord(str);
     const measurementUnitData: MeasurementUnitData | undefined = (
         MEASUREMENT_UNITS as Record<string, MeasurementUnitData>
-    )[str]
-        ? (MEASUREMENT_UNITS as Record<string, MeasurementUnitData>)[str]
+    )[token]
+        ? (MEASUREMENT_UNITS as Record<string, MeasurementUnitData>)[token]
         : Object.values(MEASUREMENT_UNITS).find((measurementUnit) => {
-              measurementUnit.aliases.has(str);
+              return measurementUnit.aliases.has(token);
           });
 
-    return measurementUnitData;
+    return measurementUnitData || null;
 }
 
 /**
@@ -146,8 +148,7 @@ export function getUnitData(str: string): MeasurementUnitData | undefined {
  * @param str - Text containing potential reference to unit of measurement
  * @returns Associated measurement unit if identifiable. Otherwise, returns null.
  */
-export function getUnitLabel(str: string): MeasurementUnit | undefined {
+export function getUnitLabel(str: string): MeasurementUnit | null {
     const unitLabel: MeasurementUnit | undefined = getUnitData(str)?.label as MeasurementUnit;
-
-    return unitLabel;
+    return unitLabel || null;
 }
