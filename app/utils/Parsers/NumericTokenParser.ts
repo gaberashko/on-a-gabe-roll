@@ -1,4 +1,4 @@
-const FRACTION_MAP = {
+const FRACTION_MAP: Record<string, number> = {
     "¼": 0.25,
     "½": 0.5,
     "¾": 0.75,
@@ -18,6 +18,8 @@ const FRACTION_MAP = {
     "⅑": 1 / 9,
     "⅒": 1 / 10,
 };
+const UNICODE_FRACTION_CHARS = Object.keys(FRACTION_MAP).join("");
+const UNICODE_FRACTION_REGEX = new RegExp(`^(-?)(\\d+)?\\s*([${UNICODE_FRACTION_CHARS}])$`);
 
 /**
  * Normalizes an individual token or text fraction into a clean floating-point number
@@ -50,10 +52,14 @@ export function parseNumericToken(token: string): number {
  * @returns A copy of str with unicode fractions as numeric decimal representations
  */
 function fractionUnicodeToDecimal(str: string): string {
-    let convertedString = str;
-    for (const [key, value] of Object.entries(FRACTION_MAP)) {
-        convertedString = convertedString.replace(key, value.toString());
+    const unicodeMatch = str.match(UNICODE_FRACTION_REGEX);
+    if (!unicodeMatch) {
+        return str;
     }
+    const [, sign = "", integer = "0", fractionChar = ""] = unicodeMatch;
+    const fractionValue = FRACTION_MAP[fractionChar] ?? 0;
+    const numericValue = parseInt(integer, 10) + fractionValue;
+    const convertedString = `${sign}${numericValue}`;
 
     return convertedString;
 }

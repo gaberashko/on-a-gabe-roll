@@ -115,17 +115,16 @@ describe("parseNumericToken", () => {
             expect(parseNumericToken("-↉")).toBe(0);
         });
 
-        // TODO: Implement this behavior if relevant V
-        // test("mixed unicode fractions parsed", () => {
-        //     expect(parseNumericToken("1½")).toBe(1.5);
-        //     expect(parseNumericToken("2¾")).toBe(2.75);
-        //     expect(parseNumericToken("10⅛")).toBe(10.125);
-        //     expect(parseNumericToken("1½")).toBe(1.5);
-        //     expect(parseNumericToken("2¾")).toBe(2.75);
-        //     expect(parseNumericToken("-1½")).toBe(-1.5);
-        //     expect(parseNumericToken("-2¾")).toBe(-2.75);
-        //     expect(parseNumericToken("-1½")).toBe(-1.5);
-        //     expect(parseNumericToken("-2¾")).toBe(-2.75);
-        // });
+        test("mixed unicode fractions parsed", () => {
+            expect(parseNumericToken("1 ½")).toBe(1.5);
+            expect(parseNumericToken("2¾")).toBe(2.75);
+            expect(parseNumericToken("10⅛")).toBe(10.125);
+            expect(parseNumericToken("1½")).toBe(1.5);
+            expect(parseNumericToken("2¾")).toBe(2.75);
+            expect(parseNumericToken("-1½")).toBe(-1.5);
+            expect(parseNumericToken("-2¾")).toBe(-2.75);
+            expect(parseNumericToken("-1½")).toBe(-1.5);
+            expect(parseNumericToken("-2¾")).toBe(-2.75);
+        });
     });
 });
