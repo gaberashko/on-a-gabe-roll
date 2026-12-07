@@ -1,5 +1,5 @@
 import * as cheerio from "cheerio";
-import { parseIngredient } from "./Parsers/IngredientsParser";
+import { parseIngredient } from "./Parsers/IngredientParser";
 import type { SectionalIngredients, SectionalInstructions } from "./types";
 
 /**
@@ -8,6 +8,4 @@ import type { SectionalIngredients, SectionalInstructions } from "./types";
  * @param token - Token string to be parsed for float value
  * @returns Float value represented by token. Returns 0 if unable to parse.
  */
-function extractPageHeaders(chtml: cheerio.CheerioAPI, containerSelector: string): string[] {
-
-}
+function extractPageHeaders(chtml: cheerio.CheerioAPI, containerSelector: string): string[] {}

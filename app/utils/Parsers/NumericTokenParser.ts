@@ -27,17 +27,17 @@ const FRACTION_MAP = {
  */
 export function parseNumericToken(token: string): number {
     let normalizedNumericToken = fractionUnicodeToDecimal(token);
-    console.log("number token?:", token, "normalized:", normalizedNumericToken);
     // Matches standard decimal number representations (e.g. 2, 1.50, 0.25)
-    if (/^\d+(\.\d+)?$/.test(normalizedNumericToken)) {
+    if (/^-?(\d+(\.\d+)?|\.\d+)$/.test(normalizedNumericToken)) {
         return parseFloat(normalizedNumericToken);
     }
     // Matches fracitonal number representation (e.g. 1/2)
-    if (/^\d+\/\d+$/.test(normalizedNumericToken)) {
-        console.log("fractional thing found");
+    if (/^-?(\d+\/\d+)$/.test(normalizedNumericToken)) {
         const [numerator = "", denominator = ""] = normalizedNumericToken.split("/");
-        console.log("numerator:", numerator, "denom:", denominator);
-        return parseFloat(numerator) / parseFloat(denominator);
+        const parsedDenominator = parseFloat(denominator);
+
+        // Return 0 if denominator is 0 (e.g. 1/0)
+        return parsedDenominator == 0 ? 0 : parseFloat(numerator) / parsedDenominator;
     }
 
     return 0;
@@ -49,7 +49,7 @@ export function parseNumericToken(token: string): number {
  * @param str - The string containing a unicode fraction
  * @returns A copy of str with unicode fractions as numeric decimal representations
  */
-export function fractionUnicodeToDecimal(str: string): string {
+function fractionUnicodeToDecimal(str: string): string {
     let convertedString = str;
     for (const [key, value] of Object.entries(FRACTION_MAP)) {
         convertedString = convertedString.replace(key, value.toString());

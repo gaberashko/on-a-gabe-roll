@@ -1,6 +1,6 @@
 import * as cheerio from "cheerio";
 import { sanitizeWord } from "./Parsers/StringParser";
-import { parseIngredient } from "./Parsers/IngredientsParser";
+import { parseIngredient } from "./Parsers/IngredientParser";
 import type { SectionalIngredients, SectionalInstructions } from "./types";
 
 const DEFAULT_HEADER = "Main Preparation";
